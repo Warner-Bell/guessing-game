@@ -1,0 +1,29 @@
+*.swp
+__pycache__
+.pytest_cache
+.venv
+*.egg-info
+
+# CDK asset staging directory
+.cdk.staging
+cdk.out
+node_modules/
+
+cdk-outputs.json
+# --- Sanitization standard: development-process material stays local ---
+BUILD-LOG*.md
+RESUME.md
+PHASES.md
+PROJECT-BRIEF.md
+DECISIONS.md
+BUILD-STATE.md
+RUN-OF-SHOW.md
+CHANGELOG.internal*.md
+/notes
+*-log.md
+*.log
+probes/results*/
+probes/results*.json
+exit-evidence/
+deep-work/
+.kiro/specs/

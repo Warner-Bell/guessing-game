@@ -1,0 +1,45 @@
+name: CI/CD - CDK Guessing Game
+
+# Runs on AWS CodeBuild acting as a self-hosted GitHub Actions runner.
+# CodeBuild receives the WORKFLOW_JOB_QUEUED webhook, spins up an ephemeral
+# runner, and executes these steps on CodeBuild compute (not GitHub-hosted).
+# Deploy auth comes from the CodeBuild service role, which assumes the CDK
+# bootstrap roles (cdk-hnb659fds-*). No long-lived AWS keys in GitHub.
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-test-deploy:
+    # Label binds this job to the CodeBuild runner project.
+    runs-on:
+      - codebuild-guessing-game-${{ github.run_id }}-${{ github.run_attempt }}
+    env:
+      AWS_REGION: us-east-1
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install -r requirements.txt -r requirements-dev.txt
+
+      - name: Unit tests (CDK assertions)
+        run: python3 -m pytest -q
+
+      - name: CDK synth
+        run: npx cdk synth
+
+      - name: CDK deploy
+        run: npx cdk deploy --require-approval never --outputs-file cdk-outputs.json
+
+      - name: Show API endpoint
+        run: |
+          echo "Deployed API:"
+          cat cdk-outputs.json

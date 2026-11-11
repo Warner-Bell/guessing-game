@@ -1,0 +1,28 @@
+{
+  "name": "guessing-game",
+  "version": "1.0.0",
+  "description": "Serverless number-guessing game: AWS CDK (Python) IaC deployed through a CodeBuild-hosted GitHub Actions CI/CD runner.",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "echo \"Run the Python test suite with: python3 -m pytest -q\" && exit 1"
+  },
+  "keywords": [
+    "aws-cdk",
+    "serverless",
+    "lambda",
+    "dynamodb",
+    "api-gateway",
+    "codebuild",
+    "github-actions",
+    "cicd"
+  ],
+  "author": "Warner Bell",
+  "license": "Apache-2.0",
+  "type": "commonjs",
+  "devDependencies": {
+    "aws-cdk": "^2.1148.0"
+  }
+}
